@@ -65,6 +65,33 @@ open dist/ShotShelf.app
 Drag `dist/ShotShelf.app` to `/Applications` if you want it out of the build directory.
 Right-click the menu bar icon → **Open at Login** to keep it running.
 
+## Install from a DMG
+
+Download `ShotShelf-<version>.dmg` from
+[Releases](https://github.com/paxanthos/shotshelf/releases). Open it and drag **ShotShelf**
+onto **Applications**. It needs macOS 14 or later and runs on Apple Silicon and Intel.
+
+The app isn't notarized by Apple, so macOS blocks it the first time it opens:
+
+1. Open ShotShelf from Applications. macOS says it can't verify the app. Click **Done**.
+2. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**
+   next to the ShotShelf message. Confirm with your password.
+3. ShotShelf appears in the menu bar. Right-click it → **Open at Login**.
+
+You only do this once per Mac. To skip steps 1–2, run
+`xattr -dr com.apple.quarantine /Applications/ShotShelf.app` in Terminal.
+
+### Making a release
+
+```bash
+./make-dmg.sh                       # → dist/ShotShelf-<version>.dmg (universal, ad-hoc signed)
+gh release create v1.0 dist/ShotShelf-1.0.dmg --title "ShotShelf 1.0" --notes "…"
+```
+
+Bump `CFBundleShortVersionString` in `Resources/Info.plist` for each new release. With an Apple
+Developer ID, set `SIGN_IDENTITY` and `NOTARY_PROFILE` (see `make-dmg.sh`). The DMG is then
+notarized and opens with a plain double-click, with no Open Anyway step.
+
 ## First launch: one permission click
 
 ShotShelf watches the folder macOS saves screenshots to (`com.apple.screencapture location`,
